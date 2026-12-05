@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 参与共建指南
+    url: https://github.com/puxiaojiang/printer-manual-query/blob/main/CONTRIBUTING.md
+    about: Fork、分支、测试、提交 PR 的流程说明
+  - name: 项目说明与架构
+    url: https://github.com/puxiaojiang/printer-manual-query/blob/main/README.md
+    about: 功能、目录结构、技术栈与部署方式

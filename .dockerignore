@@ -1,0 +1,25 @@
+# Docker 构建上下文排除（项目根目录 build context 用）
+.git
+.gitignore
+docs/
+contracts/
+patches/
+scripts/
+tests/
+.env
+deploy/.env
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+backend/data/
+backend/_smoke/
+admin-web/.ui-check/
+admin-web/*.log
+uniapp/unpackage/
+uniapp/node_modules/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+*.log

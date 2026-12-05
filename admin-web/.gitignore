@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-admin/
+dist-mock/
+dist-nofallback/
+.ui-check/
+*.log
+.env
+.env.local
+.env.*.local

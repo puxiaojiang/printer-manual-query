@@ -1,0 +1,49 @@
+name: 补充维修知识条目
+description: 新增 / 校正故障码、耗材命名、印量计数、驱动入口、端口与 SNMP 能力等通用知识（适合新手入门）
+title: "[知识] "
+labels: ["documentation", "good first issue"]
+body:
+  - type: dropdown
+    id: entry_type
+    attributes:
+      label: 条目类型
+      options:
+        - 故障码 / 面板提示
+        - 耗材命名与余量读取
+        - 印量 / 计数器读取
+        - 驱动官方入口
+        - 端口 / SNMP / 网络能力
+        - 设备能力分级校正
+    validations:
+      required: true
+  - type: input
+    id: brand_model
+    attributes:
+      label: 品牌 / 机型
+      placeholder: 例：HP LaserJet Pro M404 / 佳能 imageRUNNER 2520
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 条目内容
+      description: 故障现象、判断依据、处理建议、对应 OID / 端口 / 驱动入口等
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 内容来源
+      options:
+        - 现场维修经验总结
+        - 厂商公开文档 / 官网说明
+        - 公开通用资料整理
+    validations:
+      required: true
+  - type: checkboxes
+    id: copyright
+    attributes:
+      label: 版权确认
+      options:
+        - label: 我确认提交的是可公开的通用维修知识，未上传受版权保护的原厂手册 PDF / 扫描件
+          required: true

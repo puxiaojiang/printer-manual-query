@@ -1,0 +1,938 @@
+[
+ {
+  "type": "index",
+  "name": "idx_bcc_brand_key",
+  "tbl": "brand_common_codes",
+  "sql": "CREATE INDEX idx_bcc_brand_key ON brand_common_codes(brand, code_key)"
+ },
+ {
+  "type": "index",
+  "name": "idx_bcc_brand_kind",
+  "tbl": "brand_common_codes",
+  "sql": "CREATE INDEX idx_bcc_brand_kind ON brand_common_codes(brand, kind)"
+ },
+ {
+  "type": "index",
+  "name": "idx_clean_code_key_brand",
+  "tbl": "code_index",
+  "sql": "CREATE INDEX idx_clean_code_key_brand ON \"code_index\"(code_key, brand)"
+ },
+ {
+  "type": "index",
+  "name": "idx_clean_manual_page",
+  "tbl": "code_index",
+  "sql": "CREATE INDEX idx_clean_manual_page ON \"code_index\"(manual_id, page_no)"
+ },
+ {
+  "type": "index",
+  "name": "idx_code_key_brand",
+  "tbl": "code_index",
+  "sql": "CREATE INDEX idx_code_key_brand ON code_index(code_key, brand)"
+ },
+ {
+  "type": "index",
+  "name": "idx_code_manual_page",
+  "tbl": "code_index",
+  "sql": "CREATE INDEX idx_code_manual_page ON code_index(manual_id, page_no)"
+ },
+ {
+  "type": "index",
+  "name": "idx_manuals_brand",
+  "tbl": "manuals",
+  "sql": "CREATE INDEX idx_manuals_brand ON manuals(brand)"
+ },
+ {
+  "type": "index",
+  "name": "idx_manuals_model",
+  "tbl": "manuals",
+  "sql": "CREATE INDEX idx_manuals_model ON manuals(model)"
+ },
+ {
+  "type": "index",
+  "name": "idx_manuals_status",
+  "tbl": "manuals",
+  "sql": "CREATE INDEX idx_manuals_status ON manuals(status)"
+ },
+ {
+  "type": "index",
+  "name": "idx_step_index_manual_page",
+  "tbl": "step_index",
+  "sql": "CREATE INDEX idx_step_index_manual_page ON step_index(manual_id, page_no)"
+ },
+ {
+  "type": "index",
+  "name": "idx_step_index_new_manual_page",
+  "tbl": "step_index",
+  "sql": "CREATE INDEX idx_step_index_new_manual_page ON \"step_index\"(manual_id, page_no)"
+ },
+ {
+  "type": "index",
+  "name": "idx_step_index_new_part",
+  "tbl": "step_index",
+  "sql": "CREATE INDEX idx_step_index_new_part ON \"step_index\"(part_key, action)"
+ },
+ {
+  "type": "index",
+  "name": "idx_step_index_part",
+  "tbl": "step_index",
+  "sql": "CREATE INDEX idx_step_index_part ON step_index(part_key, action)"
+ },
+ {
+  "type": "index",
+  "name": "ix_code_scan_key",
+  "tbl": "code_scan",
+  "sql": "CREATE INDEX ix_code_scan_key ON code_scan(code_key, manual_id)"
+ },
+ {
+  "type": "index",
+  "name": "ix_code_scan_page",
+  "tbl": "code_scan",
+  "sql": "CREATE INDEX ix_code_scan_page ON code_scan(manual_id, page_no)"
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_code_index_1",
+  "tbl": "code_index",
+  "sql": null
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_manuals_1",
+  "tbl": "manuals",
+  "sql": null
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_page_meta_1",
+  "tbl": "page_meta",
+  "sql": null
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_pages_1",
+  "tbl": "pages",
+  "sql": null
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_step_index_1",
+  "tbl": "step_index",
+  "sql": null
+ },
+ {
+  "type": "index",
+  "name": "sqlite_autoindex_translations_1",
+  "tbl": "translations",
+  "sql": null
+ },
+ {
+  "type": "table",
+  "name": "brand_common_codes",
+  "tbl": "brand_common_codes",
+  "sql": "CREATE TABLE brand_common_codes (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    brand TEXT NOT NULL,\n    code TEXT NOT NULL,\n    code_key TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    pattern TEXT NOT NULL DEFAULT '',\n    summary TEXT NOT NULL,\n    checks TEXT NOT NULL,\n    source_kind TEXT NOT NULL DEFAULT '',\n    source_manual_id INTEGER,\n    source_page INTEGER,\n    source_title TEXT NOT NULL DEFAULT '',\n    source_note TEXT NOT NULL DEFAULT '',\n    confidence TEXT NOT NULL DEFAULT 'high',\n    status TEXT NOT NULL DEFAULT 'active',\n    updated_at TEXT NOT NULL\n)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "brand",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "code",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "code_key",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "pattern",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "summary",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "checks",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "source_kind",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "source_manual_id",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "source_page",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "source_title",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "source_note",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "confidence",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "updated_at",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "code_index",
+  "tbl": "code_index",
+  "sql": "CREATE TABLE \"code_index\" (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            code_key TEXT NOT NULL,\n            code TEXT NOT NULL,\n            brand TEXT NOT NULL,\n            manual_id INTEGER NOT NULL,\n            page_no INTEGER NOT NULL,\n            heading TEXT NOT NULL DEFAULT '',\n            line_text TEXT NOT NULL DEFAULT '',\n            kind TEXT NOT NULL DEFAULT 'detail',\n            quality REAL NOT NULL DEFAULT 0.8,\n            model TEXT NOT NULL DEFAULT '',\n            title TEXT NOT NULL DEFAULT '',\n            UNIQUE(code_key, manual_id, page_no)\n        )",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "code_key",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "code",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "brand",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "manual_id",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "page_no",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "heading",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "line_text",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "quality",
+    "type": "REAL",
+    "pk": 0
+   },
+   {
+    "name": "model",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "title",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "code_scan",
+  "tbl": "code_scan",
+  "sql": "CREATE TABLE code_scan(\n            manual_id INTEGER NOT NULL,\n            page_no   INTEGER NOT NULL,\n            code_key  TEXT NOT NULL,\n            raw       TEXT NOT NULL DEFAULT '',\n            family    TEXT NOT NULL DEFAULT '',\n            kind      TEXT NOT NULL DEFAULT 'body',\n            quality   REAL NOT NULL DEFAULT 0.6,\n            line_text TEXT NOT NULL DEFAULT '',\n            hits      INTEGER NOT NULL DEFAULT 1\n        )",
+  "columns": [
+   {
+    "name": "manual_id",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "page_no",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "code_key",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "raw",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "family",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "quality",
+    "type": "REAL",
+    "pk": 0
+   },
+   {
+    "name": "line_text",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "hits",
+    "type": "INTEGER",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals",
+  "tbl": "manuals",
+  "sql": "CREATE TABLE manuals(\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            path TEXT NOT NULL UNIQUE,\n            folder TEXT NOT NULL DEFAULT '',\n            brand TEXT NOT NULL DEFAULT '',\n            model TEXT NOT NULL DEFAULT '',\n            title TEXT NOT NULL DEFAULT '',\n            pages INTEGER NOT NULL DEFAULT 0,\n            indexed_pages INTEGER NOT NULL DEFAULT 0,\n            chars INTEGER NOT NULL DEFAULT 0,\n            size INTEGER NOT NULL DEFAULT 0,\n            mtime REAL NOT NULL DEFAULT 0,\n            status TEXT NOT NULL DEFAULT 'pending',\n            error TEXT NOT NULL DEFAULT '',\n            updated_at TEXT NOT NULL DEFAULT ''\n        )",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "path",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "folder",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "brand",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "model",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "title",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "pages",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "indexed_pages",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "chars",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "size",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "mtime",
+    "type": "REAL",
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "error",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "updated_at",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals_fts",
+  "tbl": "manuals_fts",
+  "sql": "CREATE VIRTUAL TABLE manuals_fts USING fts5(search_text, content='', contentless_delete=1)",
+  "columns": [
+   {
+    "name": "search_text",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals_fts_config",
+  "tbl": "manuals_fts_config",
+  "sql": "CREATE TABLE 'manuals_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "k",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "v",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals_fts_data",
+  "tbl": "manuals_fts_data",
+  "sql": "CREATE TABLE 'manuals_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "block",
+    "type": "BLOB",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals_fts_docsize",
+  "tbl": "manuals_fts_docsize",
+  "sql": "CREATE TABLE 'manuals_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB, origin INTEGER)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "sz",
+    "type": "BLOB",
+    "pk": 0
+   },
+   {
+    "name": "origin",
+    "type": "INTEGER",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "manuals_fts_idx",
+  "tbl": "manuals_fts_idx",
+  "sql": "CREATE TABLE 'manuals_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "segid",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "term",
+    "type": "",
+    "pk": 2
+   },
+   {
+    "name": "pgno",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "page_meta",
+  "tbl": "page_meta",
+  "sql": "CREATE TABLE page_meta(\n            manual_id INTEGER NOT NULL,\n            page_no   INTEGER NOT NULL,\n            heading   TEXT NOT NULL DEFAULT '',\n            page_type TEXT NOT NULL DEFAULT 'body',\n            lang      TEXT NOT NULL DEFAULT '',\n            text_len  INTEGER NOT NULL DEFAULT 0,\n            quality   REAL NOT NULL DEFAULT 0,\n            code_hits INTEGER NOT NULL DEFAULT 0,\n            model_hits INTEGER NOT NULL DEFAULT 0,\n            is_gap    INTEGER NOT NULL DEFAULT 0,\n            PRIMARY KEY(manual_id, page_no)\n        )",
+  "columns": [
+   {
+    "name": "manual_id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "page_no",
+    "type": "INTEGER",
+    "pk": 2
+   },
+   {
+    "name": "heading",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "page_type",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "lang",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "text_len",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "quality",
+    "type": "REAL",
+    "pk": 0
+   },
+   {
+    "name": "code_hits",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "model_hits",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "is_gap",
+    "type": "INTEGER",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages",
+  "tbl": "pages",
+  "sql": "CREATE TABLE pages(\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            manual_id INTEGER NOT NULL,\n            page_no INTEGER NOT NULL,\n            text TEXT NOT NULL DEFAULT '',\n            UNIQUE(manual_id, page_no)\n        )",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "manual_id",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "page_no",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "text",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_bi_fts",
+  "tbl": "pages_bi_fts",
+  "sql": "CREATE VIRTUAL TABLE pages_bi_fts USING fts5(tokens, content='', contentless_delete=1)",
+  "columns": [
+   {
+    "name": "tokens",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_bi_fts_config",
+  "tbl": "pages_bi_fts_config",
+  "sql": "CREATE TABLE 'pages_bi_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "k",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "v",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_bi_fts_data",
+  "tbl": "pages_bi_fts_data",
+  "sql": "CREATE TABLE 'pages_bi_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "block",
+    "type": "BLOB",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_bi_fts_docsize",
+  "tbl": "pages_bi_fts_docsize",
+  "sql": "CREATE TABLE 'pages_bi_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB, origin INTEGER)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "sz",
+    "type": "BLOB",
+    "pk": 0
+   },
+   {
+    "name": "origin",
+    "type": "INTEGER",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_bi_fts_idx",
+  "tbl": "pages_bi_fts_idx",
+  "sql": "CREATE TABLE 'pages_bi_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "segid",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "term",
+    "type": "",
+    "pk": 2
+   },
+   {
+    "name": "pgno",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_fts",
+  "tbl": "pages_fts",
+  "sql": "CREATE VIRTUAL TABLE pages_fts USING fts5(search_text, content='', contentless_delete=1)",
+  "columns": [
+   {
+    "name": "search_text",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_fts_config",
+  "tbl": "pages_fts_config",
+  "sql": "CREATE TABLE 'pages_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "k",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "v",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_fts_data",
+  "tbl": "pages_fts_data",
+  "sql": "CREATE TABLE 'pages_fts_data'(id INTEGER PRIMARY KEY, block BLOB)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "block",
+    "type": "BLOB",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_fts_docsize",
+  "tbl": "pages_fts_docsize",
+  "sql": "CREATE TABLE 'pages_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB, origin INTEGER)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "sz",
+    "type": "BLOB",
+    "pk": 0
+   },
+   {
+    "name": "origin",
+    "type": "INTEGER",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "pages_fts_idx",
+  "tbl": "pages_fts_idx",
+  "sql": "CREATE TABLE 'pages_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID",
+  "columns": [
+   {
+    "name": "segid",
+    "type": "",
+    "pk": 1
+   },
+   {
+    "name": "term",
+    "type": "",
+    "pk": 2
+   },
+   {
+    "name": "pgno",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "sqlite_sequence",
+  "tbl": "sqlite_sequence",
+  "sql": "CREATE TABLE sqlite_sequence(name,seq)",
+  "columns": [
+   {
+    "name": "name",
+    "type": "",
+    "pk": 0
+   },
+   {
+    "name": "seq",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "sqlite_stat1",
+  "tbl": "sqlite_stat1",
+  "sql": "CREATE TABLE sqlite_stat1(tbl,idx,stat)",
+  "columns": [
+   {
+    "name": "tbl",
+    "type": "",
+    "pk": 0
+   },
+   {
+    "name": "idx",
+    "type": "",
+    "pk": 0
+   },
+   {
+    "name": "stat",
+    "type": "",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "step_index",
+  "tbl": "step_index",
+  "sql": "CREATE TABLE \"step_index\" (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            part_key TEXT NOT NULL,\n            part_name TEXT NOT NULL,\n            action TEXT NOT NULL,\n            heading TEXT NOT NULL,\n            step_count INTEGER NOT NULL DEFAULT 0,\n            quality TEXT NOT NULL DEFAULT 'low',\n            page_no INTEGER NOT NULL,\n            manual_id INTEGER NOT NULL,\n            brand TEXT NOT NULL DEFAULT '',\n            model TEXT NOT NULL DEFAULT '',\n            title TEXT NOT NULL DEFAULT '',\n            UNIQUE(manual_id, page_no, part_key)\n        )",
+  "columns": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "pk": 1
+   },
+   {
+    "name": "part_key",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "part_name",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "action",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "heading",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "step_count",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "quality",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "page_no",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "manual_id",
+    "type": "INTEGER",
+    "pk": 0
+   },
+   {
+    "name": "brand",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "model",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "title",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "name": "translations",
+  "tbl": "translations",
+  "sql": "CREATE TABLE translations(\n            hash TEXT PRIMARY KEY,\n            from_lang TEXT NOT NULL,\n            to_lang TEXT NOT NULL,\n            source_text TEXT NOT NULL,\n            translated_text TEXT NOT NULL,\n            provider TEXT NOT NULL DEFAULT 'baidu',\n            created_at TEXT NOT NULL\n        )",
+  "columns": [
+   {
+    "name": "hash",
+    "type": "TEXT",
+    "pk": 1
+   },
+   {
+    "name": "from_lang",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "to_lang",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "source_text",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "translated_text",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "provider",
+    "type": "TEXT",
+    "pk": 0
+   },
+   {
+    "name": "created_at",
+    "type": "TEXT",
+    "pk": 0
+   }
+  ]
+ }
+]

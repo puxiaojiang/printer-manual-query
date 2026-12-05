@@ -1,0 +1,190 @@
+{
+ "ok": true,
+ "query": "m1136 定影拆装",
+ "analysis": {
+  "brand": "",
+  "models": [
+   "M1136"
+  ],
+  "codes": [],
+  "code_fixes": [],
+  "keywords": [
+   "定影"
+  ],
+  "sentence_cleaned": "",
+  "sentence_stripped": false,
+  "query_original": "",
+  "dropped_words": [],
+  "intent": "fuser",
+  "intent_label": "定影 / 加热",
+  "terms": [
+   "拆装",
+   "拆卸",
+   "拆卸步骤",
+   "拆装步骤",
+   "安装步骤",
+   "组装步骤",
+   "拆下",
+   "取下",
+   "安装",
+   "组装",
+   "更换",
+   "removal",
+   "replacement",
+   "disassembly",
+   "assembly",
+   "M1136",
+   "fuser",
+   "fixing",
+   "fuser unit",
+   "定影",
+   "定影拆装"
+  ],
+  "phrases": [
+   "m1136",
+   "定影拆装"
+  ],
+  "code_format": null,
+  "code_family_label": "",
+  "code_scope": "",
+  "code_exact_hit": false,
+  "code_page_hits": 0,
+  "hit_level": "page",
+  "page_hits": 1,
+  "manual_hits": 0,
+  "exact_manual_boost": true,
+  "weak_only": false,
+  "manual_matches": [],
+  "web_verified": null,
+  "prefix_assumed": "",
+  "prefix_assumed_from": "",
+  "result_capped_from": 17,
+  "code_list_query": false,
+  "disassembly_query": true,
+  "disassembly_direction": "both"
+ },
+ "summary": "已按“拆卸和安装步骤”的拆装意图检索：把同一段工序的连续页合并成步骤卡，只保留拆/装动作；零件表、爆炸图、成像原理和故障码页已降权或剔除。点步骤图可放大对照，不同机型同一部件的固定方式可能不同，先核对机型。",
+ "missing_code": false,
+ "common_code": false,
+ "code_hint": null,
+ "code_card": false,
+ "code_scope": "",
+ "model_scope": "",
+ "code_family_label": "",
+ "code_exact_hit": false,
+ "code_page_hits": 0,
+ "code_list_query": false,
+ "probe_used": false,
+ "disassembly_query": true,
+ "disassembly_direction": "both",
+ "hit_level": "page",
+ "page_hits": 1,
+ "manual_hits": 0,
+ "exact_manual_boost": true,
+ "weak_only": false,
+ "brand_missing": false,
+ "model_missing": false,
+ "missing_card": null,
+ "count": 1,
+ "result_capped_from": 17,
+ "elapsed_ms": 3438,
+ "stats": {
+  "manual_count": 1265,
+  "page_count": 746195
+ },
+ "strategy": [
+  "品牌代码格式识别 + 分隔符/紧凑写法别名",
+  "NFKC 归一 + 代码分隔符还原，识别代码族",
+  "中文整句短语 + 品牌代码短语双路 FTS 召回",
+  "手册标题/型号原子 token 内存索引，FTS 0 命中时定向补查",
+  "页面无该机型时回退到手册入口；品牌代码族跨机型复用",
+  "代码整串 / 页首 / 机型 / 步骤结构重排，目录与前置页降权"
+ ],
+ "results": [
+  {
+   "manual_id": 852,
+   "page_no": 99,
+   "title": "惠普 M1136 1132 1132s 1214nfh 1213nf 1216nfh 1218nfs 1212nf 1217nfw 中文维修手册(翻译版)",
+   "page_title": "卸下定影器",
+   "category": "repair",
+   "category_label": "拆装步骤",
+   "_step_hit": false,
+   "_code_strong": false,
+   "step_heading": "",
+   "step_part": "",
+   "step_count": 0,
+   "step_quality": "",
+   "brand": "惠普",
+   "model": "M1136",
+   "pages": 150,
+   "score": 97.3,
+   "reasons": [
+    "机型匹配",
+    "全文相关",
+    "命中 3 个检索词",
+    "关键词：定影",
+    "正文有拆装用语",
+    "拆卸动作",
+    "安装动作",
+    "拆装注意事项",
+    "部件+拆装动作同句",
+    "排查/维修页",
+    "有步骤结构"
+   ],
+   "snippet": "定影器 卸下定影器 3 2 1 ‧墨盒门。请参见第 33 页的墨盒门 图 1‑115卸下热凝器（1 个，共 6 个） ‧扫描仪组件。请参见第 30 页的扫描仪组件。 注意：一颗螺丝有一个平垫圈和锁紧垫圈。确保在重新安装组件时此螺钉位置正确。 ‧前盖。请参见第 28 页的封面。 金属格式化板停留（标注 3）。 主要组件 79 1.断开一个连…",
+   "merged_from": [],
+   "image_url": "/render/852/99.jpg?k=6f36412634a7d98bee8524f3ef5de7162674a01b",
+   "process_title": "定影拆装 · 拆卸步骤",
+   "steps": [
+    "断开一个连接器(图 1),卸下五颗螺钉(图 2),然后取下薄片 ‧送纸托盘。请参阅第 21 页的出纸托盘(出纸槽扩展)。 ‧传真 pca(仅限 hp laserjet professional m1210 mfp 系列)。请参阅第 70 页的传真 pca。 ‧右盖。请参见第 25 页的右盖。 ‧左盖。请参见第 22 页的左盖。 在继续之前,请移除以下组件: ‧格式化pca,主要。请参阅第 68 页的格式化程序 pca。 姓名 ‧后盖。请参见第 38 页的后盖。 ‧顶盖。请参见第 36 页的顶盖。 machine translated by google (标注 3)。 80 第 1 章 拆卸和更换 姓名",
+    "断开一个连接器(图 1),然后从导轨上拆下线束(图 2)",
+    "拆下黑色塑料发动机控制器 pca 支架(图 1)。 machine translated by google",
+    "断开一个标签(图 1),然后取下导板(图 2)。 姓名 指南(标注 3)。 主要组件 81",
+    "断开四个连接器(图 1),然后从连接器上松开线束(图 2) machine translated by google",
+    "从导轨上松开线束(图 1),拆下三个螺丝(图 2),然后 姓名 取下热熔器。 82 第 1 章 拆卸和更换"
+   ],
+   "steps_zh": [
+    "断开一个连接器(图 1)，卸下五颗螺钉(图 2)，然后取下薄片送纸托盘。",
+    "断开一个连接器(图 1)，然后从导轨上拆下线束(图 2)。",
+    "拆下黑色塑料发动机控制器 pca 支架(图 1)。",
+    "断开一个标签(图 1)，然后取下导板(图 2)。",
+    "断开四个连接器(图 1)，然后从连接器上松开线束(图 2)。",
+    "从导轨上松开线束(图 1)，拆下三个螺丝(图 2)，然后取下热熔器。"
+   ],
+   "steps_zh_provider": "deepseek",
+   "process_pages": [
+    {
+     "page_no": 99,
+     "image_url": "/render/852/99.jpg?k=6f36412634a7d98bee8524f3ef5de7162674a01b"
+    },
+    {
+     "page_no": 100,
+     "image_url": "/render/852/100.jpg?k=10da1a9989323b2d21e8404f725494ab93e71220"
+    },
+    {
+     "page_no": 101,
+     "image_url": "/render/852/101.jpg?k=c4b49cd31b2cfdbfad52fd7ada95d5f307d55d61"
+    },
+    {
+     "page_no": 102,
+     "image_url": "/render/852/102.jpg?k=c3ee6f26e5ec371e285e870dc7f54dc8b098eee4"
+    }
+   ],
+   "process_page_count": 4
+  }
+ ],
+ "web_fallback": {
+  "checked": false,
+  "reason": "disassembly_query",
+  "results": [],
+  "count": 0
+ },
+ "ai_fallback": false,
+ "ai": {
+  "attempted": false,
+  "ok": true,
+  "reason": "拆装查询不启用公网/AI 兜底"
+ },
+ "ai_note": "查询是拆装步骤意图，已直接返回本机手册步骤页，不等待公网/AI。",
+ "_cached_at": 1796187791.632613
+}

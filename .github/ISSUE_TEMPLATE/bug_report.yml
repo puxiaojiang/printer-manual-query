@@ -1,0 +1,57 @@
+name: 反馈 Bug / 故障
+description: 程序报错、功能异常、数据不对等问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！填写越具体，越容易复现和定位。涉及敏感内网信息、个人数据请先打码。
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - 后端 backend（FastAPI）
+        - 管理后台 admin-web（Vue3）
+        - UniApp 客户端
+        - 桌面端 desktop-app（Electron）
+        - 部署 / 脚本 / 文档
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 例：Windows 10 22H2 / Node 16 / Python 3.11 / 浏览器 Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序写出操作路径
+      placeholder: |
+        1. 打开 …
+        2. 点击 …
+        3. 出现 …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 报错信息 / 日志 / 截图
+      description: 粘贴关键报错或控制台日志；长日志可贴摘要
+      render: shell
